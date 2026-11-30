@@ -1,0 +1,8 @@
+#include <string>
+#include <string_view>
+#include <vector>
+
+std::string part2(const std::vector<std::string_view> &lines) {
+    (void)lines;
+    return "TODO";
+}
