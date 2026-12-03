@@ -1,16 +1,16 @@
 #include <algorithm>
+#include <cstdio>
 #include <fstream>
-#include <iostream>
 #include <string>
 #include <string_view>
 #include <vector>
 
 // Day {{DAY}} - https://adventofcode.com/{{YEAR}}/day/{{DAY}}
 
-std::string part1(const std::vector<std::string_view> &lines);
-std::string part2(const std::vector<std::string_view> &lines);
+int part1(const std::vector<std::string_view>& lines);
+int part2(const std::vector<std::string_view>& lines);
 
-bool read_file(const char *path, std::string &data) {
+bool read_file(const char* path, std::string& data) {
     std::ifstream input(path, std::ios::binary | std::ios::ate);
     if (!input) {
         return false;
@@ -23,13 +23,15 @@ bool read_file(const char *path, std::string &data) {
 
     data.resize(static_cast<std::size_t>(size));
     input.seekg(0);
+
     return static_cast<bool>(input.read(data.data(), size));
 }
 
 std::vector<std::string_view> split_lines(std::string_view data) {
     std::vector<std::string_view> lines;
     lines.reserve(
-        static_cast<std::size_t>(std::count(data.begin(), data.end(), '\n')) + 1);
+        static_cast<std::size_t>(std::count(data.begin(), data.end(), '\n')) +
+        1);
 
     std::size_t start = 0;
     while (start < data.size()) {
@@ -45,13 +47,14 @@ std::vector<std::string_view> split_lines(std::string_view data) {
         if (newline == std::string_view::npos) {
             break;
         }
+
         start = newline + 1;
     }
 
     return lines;
 }
 
-int main(int argc, char **argv) {
+int main(int argc, char** argv) {
     int part = 0;
     int arg = 1;
 
@@ -66,22 +69,30 @@ int main(int argc, char **argv) {
         arg = 2;
     }
 
-    const char *path = arg < argc ? argv[arg] : "input.txt";
+    const char* path = arg < argc ? argv[arg] : "input.txt";
 
     std::string data;
     if (!read_file(path, data)) {
-        std::cerr << "cannot read " << path << '\n';
+        std::fprintf(stderr, "cannot read %s\n", path);
+
         return 1;
     }
 
     const std::vector<std::string_view> lines = split_lines(data);
 
+    int code = 0;
+
     if (part != 2) {
-        std::cout << "part 1: " << part1(lines) << '\n';
-    }
-    if (part != 1) {
-        std::cout << "part 2: " << part2(lines) << '\n';
+        if (int exitCode = part1(lines); exitCode != 0) {
+            code = exitCode;
+        }
     }
 
-    return 0;
+    if (part != 1) {
+        if (int exitCode = part2(lines); exitCode != 0) {
+            code = exitCode;
+        }
+    }
+
+    return code;
 }

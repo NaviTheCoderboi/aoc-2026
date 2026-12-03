@@ -46,8 +46,12 @@ def main() -> int:
         target = directory / name
         if target.exists():
             continue
+
         template = (TEMPLATES / f"{name}.in").read_text()
-        target.write_text(template.replace("{{DAY}}", str(day)).replace("{{YEAR}}", "2026"))
+        target.write_text(
+            template.replace("{{DAY}}", str(day)).replace("{{YEAR}}", "2026")
+        )
+
         print(f"create {target.relative_to(ROOT)}")
 
     target = directory / "meson.build"
@@ -58,12 +62,12 @@ def main() -> int:
         print(f"create {target.relative_to(ROOT)}")
 
     (directory / "input.txt").touch(exist_ok=True)
-    (directory / "sample.txt").touch(exist_ok=True)
 
     register(day)
     print(f"\nday {day} ready in {directory.relative_to(ROOT)}")
-    print(f"  meson compile -C build")
+    print("  meson compile -C build")
     print(f"  ./build/src/day{day}/day{day} src/day{day}/input.txt")
+
     return 0
 
 

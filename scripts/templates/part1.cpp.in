@@ -1,8 +1,9 @@
-#include <string>
+#include <cstdio>
 #include <string_view>
 #include <vector>
 
-std::string part1(const std::vector<std::string_view> &lines) {
+int part1(const std::vector<std::string_view>& lines) {
     (void)lines;
-    return "TODO";
+    std::printf("part 1: TODO\n");
+    return 0;
 }
