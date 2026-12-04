@@ -4,4 +4,5 @@ subdir('common')
 subdir('day1')
 subdir('day2')
 subdir('day3')
+subdir('day4')
 # days-end
