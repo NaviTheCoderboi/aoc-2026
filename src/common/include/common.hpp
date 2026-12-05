@@ -24,4 +24,19 @@ T toNumber(std::string_view str) {
     std::exit(EXIT_FAILURE);
 }
 
+template <typename T>
+T decimalToOctal(T decimal) {
+    T octal = 0;
+    T place = 1;
+
+    while (decimal > 0) {
+        T digit = decimal % 8;
+        octal += digit * place;
+        place *= 10;
+        decimal /= 8;
+    }
+
+    return octal;
+}
+
 #endif  // AOC_COMMON_HPP
