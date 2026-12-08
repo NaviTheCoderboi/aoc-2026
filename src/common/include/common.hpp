@@ -2,8 +2,39 @@
 #define AOC_COMMON_HPP
 
 #include <charconv>
+#include <span>
 #include <string_view>
 #include <system_error>
+#include <vector>
+
+template <typename T>
+class Matrix {
+    std::vector<T> data;
+    std::size_t rows, cols;
+
+   public:
+    Matrix(std::size_t r, std::size_t c, const T& init = T{})
+        : rows(r), cols(c), data(r * c, init) {}
+
+    T& operator[](std::size_t row, std::size_t col) {
+        return data[row * cols + col];
+    }
+
+    const T& operator[](std::size_t row, std::size_t col) const {
+        return data[row * cols + col];
+    }
+
+    std::span<T> row(std::size_t r) { return {data.data() + (r * cols), cols}; }
+
+    std::span<const T> row(std::size_t r) const {
+        return {data.data() + (r * cols), cols};
+    }
+
+    std::size_t numRows() const { return rows; }
+    std::size_t numCols() const { return cols; }
+
+    bool empty() const { return data.empty(); }
+};
 
 template <typename T>
 T toNumber(std::string_view str) {
