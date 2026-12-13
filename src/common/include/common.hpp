@@ -2,6 +2,7 @@
 #define AOC_COMMON_HPP
 
 #include <charconv>
+#include <iostream>
 #include <span>
 #include <string_view>
 #include <system_error>
@@ -10,31 +11,59 @@
 template <typename T>
 class Matrix {
     std::vector<T> data;
-    std::size_t rows, cols;
+    std::size_t height, width;
 
    public:
-    Matrix(std::size_t r, std::size_t c, const T& init = T{})
-        : rows(r), cols(c), data(r * c, init) {}
+    Matrix(std::size_t height, std::size_t width, const T& init = T{})
+        : data(height * width, init), height(height), width(width) {}
 
-    T& operator[](std::size_t row, std::size_t col) {
-        return data[row * cols + col];
+    T& operator[](std::size_t y, std::size_t x) { return data[y * width + x]; }
+
+    const T& operator[](std::size_t y, std::size_t x) const {
+        return data[y * width + x];
     }
 
-    const T& operator[](std::size_t row, std::size_t col) const {
-        return data[row * cols + col];
+    std::span<T> row(std::size_t y) {
+        return {data.data() + (y * width), width};
     }
 
-    std::span<T> row(std::size_t r) { return {data.data() + (r * cols), cols}; }
-
-    std::span<const T> row(std::size_t r) const {
-        return {data.data() + (r * cols), cols};
+    std::span<const T> row(std::size_t y) const {
+        return {data.data() + (y * width), width};
     }
 
-    std::size_t numRows() const { return rows; }
-    std::size_t numCols() const { return cols; }
+    std::size_t numRows() const { return height; }
+    std::size_t numCols() const { return width; }
 
     bool empty() const { return data.empty(); }
 };
+
+template <typename T>
+void printMatrix(const Matrix<T>& m, std::ostream& os = std::cout) {
+    const std::size_t rows = m.numRows();
+    const std::size_t cols = m.numCols();
+
+    std::vector<std::string> cells;
+    cells.reserve(rows * cols);
+    std::vector<std::size_t> widths(cols, 0);
+
+    for (std::size_t y = 0; y < rows; ++y) {
+        for (std::size_t x = 0; x < cols; ++x) {
+            cells.push_back(std::format("{}", m[y, x]));
+
+            widths[x] = std::max(widths[x], cells.back().size());
+        }
+    }
+
+    for (std::size_t y = 0; y < rows; ++y) {
+        for (std::size_t x = 0; x < cols; ++x) {
+            if (x != 0) os << ' ';
+
+            os << std::format("{:>{}}", cells[y * cols + x], widths[x]);
+        }
+
+        os << '\n';
+    }
+}
 
 template <typename T>
 T toNumber(std::string_view str) {

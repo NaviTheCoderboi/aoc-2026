@@ -9,4 +9,5 @@ subdir('day5')
 subdir('day6')
 subdir('day7')
 subdir('day8')
+subdir('day9')
 # days-end
